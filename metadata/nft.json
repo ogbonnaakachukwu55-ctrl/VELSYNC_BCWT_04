@@ -1,0 +1,19 @@
+
+{
+  "name": "My First Blockchain NFT",
+  "description": "My first NFT created during the Velsync blockchain internship using Solidity, OpenZeppelin, MetaMask and Ethers.js.",
+  "attributes": [
+    {
+      "trait_type": "Collection",
+      "value": "Learning NFT"
+    },
+    {
+      "trait_type": "Network",
+      "value": "Sepolia"
+    },
+    {
+      "trait_type": "Creator",
+      "value": "Blockchain Learner"
+    }
+  ]
+}
