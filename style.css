@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0f172a;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 30px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.container > p {
+    text-align: center;
+    color: #94a3b*;
+    margin-bottom: 35px;
+    font-size: 15px;
+}
+
+.wallet-section {
+    background-color: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.nft-section {
+    background-color: #1e293b;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.nft-section h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.nft-section label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #cbd5e1;
+}
+
+.nft-section input,
+.nft-section textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background-color: #0f172a;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.nft-section textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: #6366f1;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #4f46e5;
+}
+
+#walletAddress {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #94a3b8;
+    overflow-wrap: anywhere;
+}
+
+#status {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #a5b4fc;
+}
+
+.nft-section input:focus,
+.nft-section textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+
+
