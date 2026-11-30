@@ -30,9 +30,11 @@
     autocomplete="off"
   >
 
-  <button id="mintButton" type="button">Mint this NFT</button>
+  <button id="checkMetadataButton" type="button">Check metadata</button>
 
-  <p id="status" aria-live="polite">Paste a verified metadata URL to continue.</p>
+<button id="mintButton" type="button" disabled>Mint this NFT</button>
+
+<p id="status" aria-live="polite">Paste a metadata URL, then check it before minting.</p>
 </section>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
