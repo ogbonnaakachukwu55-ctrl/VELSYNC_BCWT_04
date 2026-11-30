@@ -24,6 +24,7 @@ const mintButton = document.getElementById("mintButton");
 const statusText = document.getElementById("status");
 
 const tokenURIInput = document.getElementById("tokenURI");
+const checkMetadataButton = document.getElementById("checkMetadataButton");
 
 
 // ==========================================
@@ -33,7 +34,7 @@ const tokenURIInput = document.getElementById("tokenURI");
 let provider;
 let signer;
 let nftContract;
-
+let verifiedTokenURI = "";
 
 // ==========================================
 // 4. CONNECT WALLET FUNCTION
@@ -89,6 +90,75 @@ async function connectWallet() {
 
 connectButton.addEventListener("click", connectWallet);
 
+async function checkMetadata() {
+    const tokenURI = tokenURIInput.value.trim();
+
+    verifiedTokenURI = "";
+    mintButton.disabled = true;
+
+    if (!tokenURI) {
+        statusText.textContent = "Paste a metadata URL first.";
+        return;
+    }
+
+    let metadataURL;
+
+    try {
+        metadataURL = new URL(tokenURI);
+    } catch {
+        statusText.textContent = "That is not a valid web address.";
+        return;
+    }
+
+    if (metadataURL.protocol !== "https:") {
+        statusText.textContent = "Use an HTTPS metadata URL.";
+        return;
+    }
+
+    checkMetadataButton.disabled = true;
+    statusText.textContent = "Checking the metadata file...";
+
+    try {
+        const response = await fetch(metadataURL.href, { cache: "no-store" });
+
+        if (!response.ok) {
+            throw new Error(`The server returned ${response.status}.`);
+        }
+
+        const metadata = await response.json();
+
+        if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) {
+            throw new Error("The URL did not return a JSON metadata object.");
+        }
+
+        if (typeof metadata.name !== "string" || !metadata.name.trim()) {
+            throw new Error('The metadata needs a non-empty "name".');
+        }
+
+        if (typeof metadata.description !== "string" || !metadata.description.trim()) {
+            throw new Error('The metadata needs a non-empty "description".');
+        }
+
+        verifiedTokenURI = tokenURI;
+        mintButton.disabled = false;
+        statusText.textContent = `Metadata verified: "${metadata.name}". You may now mint one NFT.`;
+
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Unknown error.";
+        statusText.textContent = "Metadata check failed: " + message;
+
+    } finally {
+        checkMetadataButton.disabled = false;
+    }
+}
+
+checkMetadataButton.addEventListener("click", checkMetadata);
+
+tokenURIInput.addEventListener("input", () => {
+    verifiedTokenURI = "";
+    mintButton.disabled = true;
+    statusText.textContent = "URL changed. Check the metadata again before minting.";
+});
 
 // ==========================================
 // 6. NFT MINTING FUNCTION
@@ -105,6 +175,11 @@ async function mintNFT() {
 
 if (!tokenURI) {
     statusText.textContent = "Paste a verified NFT metadata URL first.";
+    return;
+}
+
+if (tokenURI !== verifiedTokenURI) {
+    statusText.textContent = "Check this exact metadata URL before minting.";
     return;
 }
     
