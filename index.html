@@ -15,16 +15,25 @@
         <p id="walletAddress">Wallet not connected</p>
       </section>
       <section class="nft-section">
-        <h2>Create Your NFT</h2>
-        <label for="nftName">NFT Name</label>
-        <input type="text" id="nftName" placeholder="Enter NFT name">
-        <label for="nftDescription">NFT Description</label>
-        <textarea id="nftDescription" placeholder="Describe your NFT"></textarea>
-        <label for="tokenURI">NFT Metadata URL</label>
-        <input type="url" id="tokenURI" placeholder="https://example.com/metadata.json">
-        <button id="mintButton">Mint NFT</button>
-        <p id="status">Waiting for action...</p>
-      </section>
+  <h2>Mint a Metadata-Backed NFT</h2>
+
+  <p>
+    First create and verify a unique metadata JSON file on GitHub Pages.
+    Then paste that file’s public URL below.
+  </p>
+
+  <label for="tokenURI">Verified NFT metadata URL</label>
+  <input
+    type="url"
+    id="tokenURI"
+    placeholder="https://ogbonnaakachukwu55-ctrl.github.io/VELSYNC_BCWT_04/metadata/nft.json"
+    autocomplete="off"
+  >
+
+  <button id="mintButton" type="button">Mint this NFT</button>
+
+  <p id="status" aria-live="polite">Paste a verified metadata URL to continue.</p>
+</section>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
     <script src="script.js"></script>
