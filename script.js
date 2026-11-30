@@ -23,8 +23,6 @@ const walletAddress = document.getElementById("walletAddress");
 const mintButton = document.getElementById("mintButton");
 const statusText = document.getElementById("status");
 
-const nftNameInput = document.getElementById("nftName");
-const nftDescriptionInput = document.getElementById("nftDescription");
 const tokenURIInput = document.getElementById("tokenURI");
 
 
@@ -103,15 +101,13 @@ async function mintNFT() {
         return;
     }
 
-    const nftName = nftNameInput.value.trim();
-    const nftDescription = nftDescriptionInput.value.trim();
     const tokenURI = tokenURIInput.value.trim();
 
-    if (!nftName || !nftDescription || !tokenURI) {
-        statusText.textContent = "Please fill in all NFT fields.";
-        return;
-    }
-
+if (!tokenURI) {
+    statusText.textContent = "Paste a verified NFT metadata URL first.";
+    return;
+}
+    
     try {
         statusText.textContent = "Please confirm the transaction in MetaMask...";
 
