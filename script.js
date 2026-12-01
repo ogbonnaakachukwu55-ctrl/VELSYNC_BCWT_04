@@ -36,6 +36,14 @@ let signer;
 let nftContract;
 let verifiedTokenURI = "";
 
+const mintedURIsStorageKey = "velsyncMintedTokenURIs";
+
+const mintedTokenURIs = new Set(
+    JSON.parse(localStorage.getItem(mintedURIsStorageKey) || "[]")
+);
+
+let mintInProgress = false;
+
 // ==========================================
 // 4. CONNECT WALLET FUNCTION
 // ==========================================
@@ -101,6 +109,12 @@ async function checkMetadata() {
         return;
     }
 
+    if (mintedTokenURIs.has(tokenURI)) {
+    statusText.textContent =
+        "This browser already recorded a successful mint for this metadata URL. Use a new metadata file.";
+    return;
+}
+    
     let metadataURL;
 
     try {
@@ -182,6 +196,17 @@ if (tokenURI !== verifiedTokenURI) {
     statusText.textContent = "Check this exact metadata URL before minting.";
     return;
 }
+
+if (mintInProgress) {
+    statusText.textContent = "A mint transaction is already in progress.";
+    return;
+}
+
+mintInProgress = true;
+mintButton.disabled = true;
+checkMetadataButton.disabled = true;
+
+let mintSucceeded = false;   
     
     try {
         statusText.textContent = "Please confirm the transaction in MetaMask...";
@@ -197,7 +222,17 @@ if (tokenURI !== verifiedTokenURI) {
 
         const receipt = await transaction.wait();
 
-        statusText.textContent = "NFT minted successfully!";
+        mintSucceeded = true;
+
+mintedTokenURIs.add(tokenURI);
+
+localStorage.setItem(
+    mintedURIsStorageKey,
+    JSON.stringify([...mintedTokenURIs])
+);
+
+statusText.textContent =
+    "NFT minted successfully. Transaction hash: " + transaction.hash;
 
         console.log("Transaction receipt:", receipt);
 
@@ -205,6 +240,15 @@ if (tokenURI !== verifiedTokenURI) {
         console.error(error);
         statusText.textContent = "NFT minting failed: " + error.message;
     }
+
+    finally {
+    mintInProgress = false;
+    checkMetadataButton.disabled = false;
+
+    if (!mintSucceeded && tokenURI === verifiedTokenURI) {
+        mintButton.disabled = false;
+    }
+}
 }
 
 
