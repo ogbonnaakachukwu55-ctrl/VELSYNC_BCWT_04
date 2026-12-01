@@ -1,0 +1,26 @@
+{
+  "name": "Remix Contract Learning NFT",
+  "description": "A unique NFT created through the VELSYNC_BCWT_04 DApp and minted on Sepolia using the Remix-deployed Learning NFT contract.",
+  "attributes": [
+    {
+      "trait_type": "Collection",
+      "value": "Learning NFT"
+    },
+    {
+      "trait_type": "Network",
+      "value": "Sepolia"
+    },
+    {
+      "trait_type": "Deployment",
+      "value": "Remix"
+    },
+    {
+      "trait_type": "Contract Address",
+      "value": "0x5E0fFF9D9A54d1Bd55818638d3Af23a09e83477D"
+    },
+    {
+      "trait_type": "Creator",
+      "value": "Blockchain Learner"
+    }
+  ]
+}
